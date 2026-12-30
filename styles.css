@@ -66,3 +66,11 @@ h2 { font-size: 17px; margin: 0 0 10px; }
 .commands button { text-align: left; min-height: 54px; font-size: 13px; }
 footer { color: var(--muted); font-size: 11px; padding: 14px 4px; }
 @media (max-width: 380px) { .commands { grid-template-columns: 1fr; } .listen { width: 150px; height: 150px; } }
+
+.feedback-box { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); text-align: left; }
+.feedback-box select, .feedback-box textarea {
+  width: 100%; color: var(--text); background: #0c1727;
+  border: 1px solid #3b5068; border-radius: 10px; padding: 11px;
+  font: inherit; margin-bottom: 9px;
+}
+.feedback-box textarea { resize: vertical; }
