@@ -8,6 +8,8 @@
   const statusText = $("statusText");
   const statusDot = $("statusDot");
   const speakAgain = $("speakAgain");
+  const sendFeedback = $("sendFeedback");
+  let lastTaskId = "";
   let lastReply = "Ready.";
   let recognition = null;
   let listening = false;
@@ -58,7 +60,9 @@
         responseNode.textContent += "\n\n" + lines.join("\n");
       }
       if (data.task_id) {
+        lastTaskId = data.task_id;
         responseNode.dataset.taskId = data.task_id;
+        sendFeedback.disabled = false;
       }
     } catch (error) {
       speak("I couldn't reach the ORION backend. " + error.message);
@@ -135,6 +139,21 @@
 
   document.querySelectorAll("[data-command]").forEach((button) => {
     button.addEventListener("click", () => sendCommand(button.dataset.command));
+  });
+
+  sendFeedback.addEventListener("click", async () => {
+    if (!lastTaskId) return;
+    try {
+      await request("/api/feedback", {
+        task_id: lastTaskId,
+        rating: Number($("rating").value),
+        correction: $("correction").value.trim()
+      });
+      speak("Feedback saved. ORION can use it to propose a tested improvement.");
+      sendFeedback.disabled = true;
+    } catch (error) {
+      speak("Feedback was not saved. " + error.message);
+    }
   });
 
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
