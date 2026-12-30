@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="ORION voice research assistant">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <title>ORION Assistant</title>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div class="orb" aria-hidden="true">O</div>
+      <div>
+        <p class="eyebrow">PERSONAL RESEARCH SYSTEM</p>
+        <h1>ORION</h1>
+        <p class="sub">Open Research & Intelligent Operations Network</p>
+      </div>
+    </header>
+
+    <section class="status-panel" aria-live="polite">
+      <span id="statusDot" class="dot"></span>
+      <span id="statusText">Backend not checked</span>
+    </section>
+
+    <section class="voice-panel">
+      <p class="eyebrow">VOICE COMMAND</p>
+      <button id="listenButton" class="listen" type="button" aria-label="Start voice command">
+        <span class="mic" aria-hidden="true">🎙</span>
+        <span id="listenLabel">Tap to speak</span>
+      </button>
+      <p class="hint">The microphone is used only after you press the button.</p>
+      <p id="transcript" class="transcript">Your spoken command will appear here.</p>
+      <p id="response" class="response" aria-live="polite">Ready.</p>
+      <button id="speakAgain" class="secondary" type="button" disabled>Speak reply again</button>
+    </section>
+
+    <section class="panel">
+      <h2>Connection</h2>
+      <label for="backendUrl">Backend URL</label>
+      <input id="backendUrl" type="url" inputmode="url" placeholder="https://your-private-server.example">
+      <div class="actions">
+        <button id="saveUrl" class="secondary" type="button">Save URL</button>
+        <button id="checkStatus" class="secondary" type="button">Check connection</button>
+      </div>
+      <p class="hint">For local Wi-Fi, use your computer's LAN address and port 8000. Use HTTPS outside a trusted home network.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Quick commands</h2>
+      <div class="commands">
+        <button data-command="status">System status</button>
+        <button data-command="search pubmed for longevity research">PubMed research</button>
+        <button data-command="find clinical trials for aging">Clinical trials</button>
+        <button data-command="propose improvement">Review improvements</button>
+      </div>
+    </section>
+
+    <footer>
+      <p>ORION is a research assistant, not a medical professional or financial adviser. External publishing and financial actions stay approval-gated.</p>
+      <p id="version">Starter build · v0.1.0</p>
+    </footer>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
