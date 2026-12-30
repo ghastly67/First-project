@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import os
 import re
+
+import httpx
 from typing import Any
 
 from fastapi import FastAPI, HTTPException
@@ -80,7 +82,7 @@ async def voice(request: VoiceRequest) -> dict[str, Any]:
             research = await (
                 search_pubmed(query) if source == "pubmed" else search_trials(query)
             )
-        except (ValueError, httpx_error_types()) as error:
+        except (ValueError, httpx.HTTPError) as error:
             raise HTTPException(status_code=502, detail=f"Research provider error: {error}") from error
         response = f"Found {len(research)} records from {('PubMed' if source == 'pubmed' else 'ClinicalTrials.gov')}. I kept the source links with each result."
     elif "status" in lowered:
@@ -135,8 +137,3 @@ def feedback(request: FeedbackRequest) -> dict[str, str]:
 def improvement() -> dict[str, Any]:
     return propose_improvement()
 
-
-def httpx_error_types():
-    # Lazy import keeps exception handling explicit without exposing provider details to clients.
-    import httpx
-    return (httpx.HTTPError,)
