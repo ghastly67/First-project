@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 
 from learning_loop import init_db, latest_metrics, propose_improvement, record_feedback, record_task
 from research import search_pubmed, search_trials
+from agent import local_model_reply
 
 app = FastAPI(
     title="ORION API",
@@ -97,10 +98,16 @@ async def voice(request: VoiceRequest) -> dict[str, Any]:
     elif "help" in lowered:
         response = "Try: status; search PubMed for a topic; find clinical trials for a topic; propose improvement."
     else:
-        response = (
-            "I can route PubMed and clinical-trial searches and track feedback. "
-            "A language model can be added later through a private local endpoint; this starter does not pretend a fixed script is a general AI."
-        )
+        try:
+            response = await local_model_reply(text, research)
+        except httpx.HTTPError:
+            response = None
+        if not response:
+            response = (
+                "The local language model is not configured or reachable. "
+                "Set ORION_OLLAMA_URL and ORION_OLLAMA_MODEL in the private server environment. "
+                "I can still route PubMed and clinical-trial searches and track feedback."
+            )
 
     task_id = record_task(text, response)
     return {"task_id": task_id, "response": response, "research": research}
