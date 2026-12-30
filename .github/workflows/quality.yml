@@ -23,5 +23,6 @@ jobs:
       - name: Install
         run: pip install -r server/requirements.txt
       - name: Run regression tests
-        working-directory: server
-        run: pytest ../tests -q
+        env:
+          PYTHONPATH: server
+        run: pytest tests -q
