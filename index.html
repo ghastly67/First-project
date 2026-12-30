@@ -35,6 +35,20 @@
       <p id="transcript" class="transcript">Your spoken command will appear here.</p>
       <p id="response" class="response" aria-live="polite">Ready.</p>
       <button id="speakAgain" class="secondary" type="button" disabled>Speak reply again</button>
+      <div class="feedback-box">
+        <p class="eyebrow">HELP ORION IMPROVE</p>
+        <label for="rating">Rate the last answer</label>
+        <select id="rating">
+          <option value="5">5 · Excellent</option>
+          <option value="4">4 · Good</option>
+          <option value="3">3 · Acceptable</option>
+          <option value="2">2 · Poor</option>
+          <option value="1">1 · Incorrect</option>
+        </select>
+        <label for="correction">What should be better? (optional)</label>
+        <textarea id="correction" rows="2" placeholder="Missing source, wrong answer, incomplete task…"></textarea>
+        <button id="sendFeedback" class="secondary" type="button" disabled>Submit feedback</button>
+      </div>
     </section>
 
     <section class="panel">
